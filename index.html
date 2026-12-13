@@ -64,21 +64,40 @@
     border-bottom: 1px solid var(--line);
   }
 
-  /* ---------- Profile ---------- */
-  .profile { display: flex; gap: 32px; align-items: center; padding-top: 48px; }
+  /* ---------- Profile (new style) ---------- */
+  .profile {
+    --p-text: #000000;
+    --p-accent: #0b3d91;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 32px; padding-top: 48px;
+  }
+  [data-theme="dark"] .profile {
+    --p-text: #e6e9ef;
+    --p-accent: #8fb4ff;
+  }
+  .profile h1 {
+    color: var(--p-text);
+    font-weight: 700;
+    font-size: clamp(34px, 6vw, 46px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+  }
+  .profile .role { margin: 0 0 6px; font-size: 18px; color: var(--p-text); }
+  .profile .contact { margin: 0; font-size: 15px; color: var(--muted); }
+  .profile .contact a {
+    margin-left: 14px;
+    color: var(--p-text);
+    text-decoration: underline;
+    text-decoration-color: var(--p-accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+  .profile .contact a:hover { color: var(--p-accent); }
   .profile img {
-    width: 150px; height: 150px; border-radius: 50%; object-fit: cover;
-    border: 1px solid var(--line); flex-shrink: 0;
+    width: 136px; height: 136px; border-radius: 18px; object-fit: cover;
+    flex-shrink: 0;
   }
-  .profile h1 { font-size: 34px; line-height: 1.2; margin: 0 0 6px; }
-  .profile .role { margin: 0; color: var(--muted); }
-  .profile .email { margin: 2px 0 12px; color: var(--muted); font-size: 15px; }
-  .links { display: flex; gap: 8px; flex-wrap: wrap; }
-  .links a {
-    border: 1px solid var(--line); background: var(--surface);
-    border-radius: 6px; padding: 3px 12px; font-size: 14px;
-  }
-  .links a:hover { border-color: var(--accent); text-decoration: none; }
 
   /* ---------- Entries (education, experience, projects) ---------- */
   .entry { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; margin-bottom: 18px; }
@@ -108,7 +127,9 @@
   }
 
   @media (max-width: 640px) {
-    .profile { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .profile { flex-direction: column-reverse; align-items: flex-start; gap: 20px; }
+    .profile img { width: 104px; height: 104px; }
+    .profile .contact a { margin-left: 0; display: block; margin-top: 4px; }
     .entry { grid-template-columns: 1fr; }
     .entry .when { text-align: left; }
     .row { flex-direction: column; gap: 0; }
@@ -139,35 +160,32 @@
 
   <!-- ================= PROFILE ================= -->
   <div class="profile">
-    <!-- Put your photo at files/profile.jpg (hidden automatically if missing) -->
-    <img src="files/profile.jpg" alt="Yeonje Choi" onerror="this.style.display='none'">
     <div>
       <h1>Yeonje Choi</h1>
       <p class="role">M.S. Student in Artificial Intelligence, KAIST</p>
-      <p class="email">yeonje0815 [at] gmail.com</p>
-      <div class="links">
+      <p class="contact">
+        yeonje0815 [at] gmail.com
         <a href="files/cv.pdf">CV</a>
-      </div>
+      </p>
     </div>
+    <!-- Put your photo at files/profile.jpg (hidden automatically if missing) -->
+    <img src="files/profile.jpg" alt="Yeonje Choi" onerror="this.style.display='none'">
   </div>
 
   <!-- ================= ABOUT ================= -->
   <section id="about">
     <h2>About</h2>
     <p>
-      I am an M.S. student in Artificial Intelligence at
-      <a href="https://www.kaist.ac.kr/">KAIST</a>, advised by
-      <a href="https://kijungs.github.io/">Prof. Kijung Shin</a> in the
-      <a href="https://sites.google.com/view/kaistdata">Data Mining Lab</a>.
-      I received my B.S. in Artificial Intelligence &amp; Software from
-      <a href="https://www.skku.edu/">Sungkyunkwan University</a> (Magna Cum Laude).
+      I am a master’s student in the
+      <a href="https://sites.google.com/view/kaistdata">Data Mining Lab</a>
+      at <a href="https://ai.kaist.ac.kr/">KAIST AI</a>, advised by Prof. Kijung Shin.
+      I hold a B.S. in Artificial Intelligence and Software from
+      <a href="https://www.skku.edu/">Sungkyunkwan University</a>.
     </p>
     <p>
-      My research focuses on data-efficient learning, in particular dataset distillation
-      for spatio-temporal data (<a href="#paper-c2">C2</a>) and text-attributed graphs
-      (<a href="#paper-c4">C4</a>), and on applying vision-language models to real-world
-      problems under data scarcity (<a href="#paper-c3">C3</a>). I am also interested in
-      recommendation on relational databases (<a href="#paper-c1">C1</a>).
+      My research broadly spans
+      <strong>recommender systems, dataset distillation, and multimodal learning</strong>,
+      with a current focus on personalized recommendation systems.
     </p>
   </section>
 
@@ -186,7 +204,7 @@
     </div>
 
     <div class="entry">
-      <div class="title">Sungkyunkwan University (SKKU)</div>
+      <div class="title">Sungkyunkwan University</div>
       <div class="when">Mar 2021 – Feb 2025</div>
       <div class="detail">
         <p>B.S. in Artificial Intelligence &amp; Software</p>
@@ -200,7 +218,7 @@
     <h2>Research Experience</h2>
 
     <div class="entry">
-      <div class="title">KAIST AI Research Internship (KAIRI)</div>
+      <div class="title">KAIST AI Research Internship</div>
       <div class="when">Jul 2024 – Feb 2025</div>
       <div class="detail">
         <p>Advisor: Prof. Kijung Shin</p>
