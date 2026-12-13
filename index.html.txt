@@ -232,13 +232,13 @@
 
     <div class="pub" id="paper-c2">
       <div class="ptitle">[C2] Effective Dataset Distillation for Spatio-Temporal Forecasting with Bi-dimensional Compression</div>
-      <div class="authors"><b>Yeonje Choi</b>*, Taehyung Kwon*, Yeongho Kim, and Kijung Shin</div>
+      <div class="authors">Taehyung Kwon*, <b>Yeonje Choi</b>*, Yeongho Kim, and Kijung Shin</div>
       <div class="venue"><span class="v">ICDE 2026</span></div>
     </div>
 
     <div class="pub" id="paper-c3">
       <div class="ptitle">[C3] Pre-Deployment Advertisement Ranking under Data Scarcity via Context-Aware Criteria Generation with VLMs</div>
-      <div class="authors"><b>Yeonje Choi</b>*, Kyungho Kim*, Gyurim Hwang, Sejin Chung, Hongseok Lee, Myeong Ho Song, Yeongho Kim, Sunwoo Kim, Jongha Lee, Juyeon Kim, and Kijung Shin</div>
+      <div class="authors">Kyungho Kim*, <b>Yeonje Choi</b>*, Gyurim Hwang, Sejin Chung, Hongseok Lee, Myeong Ho Song, Yeongho Kim, Sunwoo Kim, Jongha Lee, Juyeon Kim, and Kijung Shin</div>
       <div class="venue"><span class="v">ACL 2026 (Industry Track)</span> · Selected for oral presentation</div>
     </div>
 
